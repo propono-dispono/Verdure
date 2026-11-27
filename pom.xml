@@ -19,7 +19,7 @@
     </modules>
     <properties>
         <mybatis.spring>2.2.0</mybatis.spring>
-        <lombok>1.18.20</lombok>
+        <lombok>1.18.32</lombok>
         <fastjson>1.2.76</fastjson>
         <commons.lang>2.6</commons.lang>
         <druid>1.2.1</druid>
@@ -124,4 +124,30 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.10.1</version>
+                    <configuration>
+                        <!--
+                            【是什么】强制本项目按 Java 8 编译（字节码 major 52）。
+                            【为什么】本机全局 settings.xml 里有个 jdk21 profile，把 maven.compiler.release
+                                     硬写成 21，而 settings 里 profile 的 property 优先级高于 pom 里的 property，
+                                     所以只在 pom 写 <maven.compiler.release>8</maven.compiler.release> 是盖不住的，
+                                     必须在 plugin configuration 里硬编码才生效。
+                            【不这么做会怎样】编出来是 major 65(Java21)，Spring Boot 2.7.3 自带的 Spring 5.3.22
+                                     其 ASM 最高只认到 major 62(Java18)，启动时扫描 @SpringBootApplication 就抛
+                                     "Unsupported class file major version 65"。
+                            【代价】只能用 Java 8 的 API（已实测 141 个源文件全部通过编译）。
+                        -->
+                        <release>8</release>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
