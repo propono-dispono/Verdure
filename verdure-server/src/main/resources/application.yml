@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${verdure.datasource.driver-class-name}
+      url: jdbc:mysql://${verdure.datasource.host}:${verdure.datasource.port}/${verdure.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${verdure.datasource.username}
+      password: ${verdure.datasource.password}
+  redis:
+    host: ${verdure.redis.host}
+    port: ${verdure.redis.port}
+    password: ${verdure.redis.password}
+    database: ${verdure.redis.database}
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.verdure.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      verdure:
+        mapper: debug
+        service: info
+        controller: info
+
+verdure:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: verdure-admin-9f2c7a41
+    # 设置jwt过期时间
+    admin-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: verdure-user-3b8e5d62
+    user-ttl: 7200000
+    user-token-name: authentication
+  alioss:
+    endpoint: ${verdure.alioss.endpoint}
+    access-key-id: ${verdure.alioss.access-key-id}
+    access-key-secret: ${verdure.alioss.access-key-secret}
+    bucket-name: ${verdure.alioss.bucket-name}
+  wechat:
+    appid: ${verdure.wechat.appid}
+    secret: ${verdure.wechat.secret}
+    mchid : ${verdure.wechat.mchid}
+    mchSerialNo: ${verdure.wechat.mchSerialNo}
+    privateKeyFilePath: ${verdure.wechat.privateKeyFilePath}
+    apiV3Key: ${verdure.wechat.apiV3Key}
+    weChatPayCertFilePath: ${verdure.wechat.weChatPayCertFilePath}
+    notifyUrl: ${verdure.wechat.notifyUrl}
+    refundNotifyUrl: ${verdure.wechat.refundNotifyUrl}
+  shop:
+    address: 北京市海淀区上地十街10号
+  baidu:
+    ak: your-ak

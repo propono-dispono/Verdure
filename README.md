@@ -18,10 +18,10 @@
 ## 工程结构
 
 ```
-sky-take-out
-├── sky-common    常量、枚举、异常、统一返回、JSON 工具、上下文
-├── sky-pojo      entity / dto / vo
-└── sky-server    启动类、配置、拦截器、切面、controller、service、mapper、task、websocket
+verdure
+├── verdure-common   常量、枚举、异常、统一返回、JSON 工具、上下文
+├── verdure-pojo     entity / dto / vo
+└── verdure-server    启动类、配置、拦截器、切面、controller、service、mapper、task、websocket
 ```
 
 接口按调用方划分为三组：`controller/admin`（管理端）、`controller/user`（小程序端）、
@@ -30,13 +30,13 @@ sky-take-out
 ## 本地运行
 
 1. 准备 JDK 8、Maven、MySQL、Redis。
-2. 建库 `sky_take_out`，执行建表脚本。
-3. 修改 `sky-server/src/main/resources/application.yml`（数据库、Redis、OSS、微信支付参数）。
-4. 启动 `com.sky.SkyApplication`，接口文档访问 `http://localhost:8080/doc.html`。
+2. 建库 `verdure`，执行建表脚本。
+3. 修改 `verdure-server/src/main/resources/application.yml`（数据库、Redis、OSS、微信支付参数）。
+4. 启动 `com.verdure.VerdureApplication`，接口文档访问 `http://localhost:8080/doc.html`。
 
 ```bash
 mvn clean package -DskipTests
-mvn -pl sky-server spring-boot:run
+mvn -pl verdure-server spring-boot:run
 ```
 
 ## 关键设计
